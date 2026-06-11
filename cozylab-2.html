@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cozy Lab — Салон красоты, Алматы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1A1210;
+    --ink-mid: #2E1F1A;
+    --cream: #EDE0D4;
+    --peach: #F2C9A8;
+    --rose: #C49A82;
+    --rose-deep: #A0776A;
+    --white: #FAF7F5;
+    --muted: #7A5F56;
+    --shimmer: #F8E8D8;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 48px;
+    background: rgba(26,18,16,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(196,154,130,0.15);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 300; letter-spacing: 0.2em;
+    color: var(--peach); text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--cream); text-decoration: none; opacity: 0.75;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; }
+  .nav-cta {
+    background: var(--rose); color: var(--ink);
+    padding: 10px 24px; border-radius: 2px;
+    font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; font-weight: 500;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--peach); }
+
+  /* ── GALLERY PHOTOS ── */
+  .gallery-item-inner img {
+    width: 100%; height: 100%; object-fit: cover;
+    display: block; transition: transform 0.4s ease;
+  }
+  .gallery-item:hover img { transform: scale(1.04); }
+  .gallery-item { overflow: hidden; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 48px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 70% 50%, rgba(196,154,130,0.18) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 20% 80%, rgba(242,201,168,0.1) 0%, transparent 60%);
+  }
+  /* shimmer orbs — signature element */
+  .orb {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px); pointer-events: none;
+    animation: drift 8s ease-in-out infinite;
+  }
+  .orb-1 { width: 400px; height: 400px; background: rgba(242,201,168,0.12); top: 10%; right: 15%; animation-delay: 0s; }
+  .orb-2 { width: 280px; height: 280px; background: rgba(196,154,130,0.15); bottom: 20%; right: 30%; animation-delay: -3s; }
+  .orb-3 { width: 200px; height: 200px; background: rgba(248,232,216,0.08); top: 60%; right: 5%; animation-delay: -5s; }
+  @keyframes drift {
+    0%, 100% { transform: translate(0, 0); }
+    33% { transform: translate(-15px, 20px); }
+    66% { transform: translate(10px, -15px); }
+  }
+
+  .hero-content { position: relative; max-width: 640px; }
+  .hero-eyebrow {
+    font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--rose); margin-bottom: 24px; display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before { content: ''; display: block; width: 30px; height: 1px; background: var(--rose); }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 7vw, 88px);
+    font-weight: 300; line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 28px;
+  }
+  .hero-title em { font-style: italic; color: var(--peach); }
+  .hero-sub {
+    font-size: 16px; font-weight: 300; line-height: 1.75;
+    color: rgba(237,224,212,0.7);
+    max-width: 460px; margin-bottom: 48px;
+  }
+  .hero-actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--peach); color: var(--ink);
+    padding: 16px 36px; border-radius: 2px;
+    font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500;
+    text-decoration: none; transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--shimmer); transform: translateY(-2px); }
+  .btn-ghost {
+    color: var(--cream); border: 1px solid rgba(196,154,130,0.4);
+    padding: 15px 32px; border-radius: 2px;
+    font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--rose); color: var(--peach); }
+
+  .hero-badge {
+    position: absolute; right: 48px; bottom: 80px;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    opacity: 0.6;
+  }
+  .badge-stars { color: var(--peach); font-size: 18px; letter-spacing: 3px; }
+  .badge-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px; line-height: 1; color: var(--white);
+  }
+  .badge-label { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--rose); }
+
+  /* ── DISCOUNT BANNER ── */
+  .discount-bar {
+    background: var(--rose-deep); padding: 14px 48px;
+    text-align: center;
+    font-size: 13px; letter-spacing: 0.08em;
+    color: var(--cream);
+  }
+  .discount-bar strong { color: var(--white); }
+
+  /* ── SERVICES ── */
+  .section { padding: 100px 48px; }
+  .section-label {
+    font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--rose); margin-bottom: 16px; display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::before { content: ''; display: block; width: 30px; height: 1px; background: var(--rose); }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(34px, 4vw, 52px); font-weight: 300; line-height: 1.15;
+    color: var(--white); margin-bottom: 64px;
+  }
+  .section-title em { font-style: italic; color: var(--peach); }
+
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2px;
+  }
+  .service-card {
+    background: var(--ink-mid);
+    padding: 40px 32px;
+    border: 1px solid rgba(196,154,130,0.08);
+    transition: border-color 0.25s, background 0.25s;
+    cursor: default;
+  }
+  .service-card:hover {
+    border-color: rgba(196,154,130,0.3);
+    background: #261916;
+  }
+  .service-icon { font-size: 28px; margin-bottom: 20px; }
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 400; color: var(--cream);
+    margin-bottom: 12px;
+  }
+  .service-desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
+  .service-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    background: rgba(196,154,130,0.1); color: var(--rose);
+    padding: 4px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.05em;
+    border: 1px solid rgba(196,154,130,0.2);
+  }
+
+  /* ── GALLERY ── */
+  .gallery-section { padding: 100px 48px; background: var(--ink-mid); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 4px;
+    margin-top: 48px;
+  }
+  .gallery-item {
+    background: rgba(196,154,130,0.08);
+    border-radius: 2px; overflow: hidden;
+    position: relative; aspect-ratio: auto;
+  }
+  .gallery-item:first-child { grid-row: span 2; aspect-ratio: 2/3; }
+  .gallery-item-inner {
+    width: 100%; height: 100%; min-height: 180px;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, rgba(196,154,130,0.12), rgba(242,201,168,0.06));
+    position: relative; overflow: hidden;
+  }
+  .gallery-placeholder {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px; color: rgba(196,154,130,0.4);
+    letter-spacing: 0.1em; text-align: center; padding: 20px;
+  }
+  /* Decorative nail art patterns */
+  .nail-art {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0.5;
+  }
+  .nail-art svg { width: 60%; height: 60%; opacity: 0.4; }
+
+  .gallery-link {
+    display: inline-block; margin-top: 32px;
+    color: var(--rose); font-size: 13px; letter-spacing: 0.12em;
+    text-transform: uppercase; text-decoration: none;
+    border-bottom: 1px solid rgba(196,154,130,0.4);
+    padding-bottom: 2px; transition: color 0.2s, border-color 0.2s;
+  }
+  .gallery-link:hover { color: var(--peach); border-color: var(--peach); }
+
+  /* ── REVIEWS ── */
+  .reviews-section { padding: 100px 48px; }
+  .reviews-scroll {
+    display: flex; gap: 20px; overflow-x: auto; padding-bottom: 20px;
+    margin-top: 48px;
+    scrollbar-width: thin; scrollbar-color: var(--rose-deep) transparent;
+  }
+  .reviews-scroll::-webkit-scrollbar { height: 4px; }
+  .reviews-scroll::-webkit-scrollbar-track { background: transparent; }
+  .reviews-scroll::-webkit-scrollbar-thumb { background: var(--rose-deep); border-radius: 2px; }
+
+  .review-card {
+    flex: 0 0 340px; background: var(--ink-mid);
+    padding: 32px; border-radius: 2px;
+    border: 1px solid rgba(196,154,130,0.12);
+    transition: border-color 0.2s;
+  }
+  .review-card:hover { border-color: rgba(196,154,130,0.3); }
+  .review-stars { color: var(--peach); font-size: 14px; letter-spacing: 3px; margin-bottom: 16px; }
+  .review-text {
+    font-size: 14px; line-height: 1.7; color: rgba(237,224,212,0.8);
+    margin-bottom: 24px;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px; font-weight: 300;
+  }
+  .review-author { display: flex; align-items: center; gap: 12px; }
+  .review-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--rose-deep), var(--peach));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 500; color: var(--ink);
+  }
+  .review-name { font-size: 13px; font-weight: 500; color: var(--cream); }
+  .review-badge { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 4px; }
+  .verified-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--rose); display: inline-block; }
+  .reviews-rating {
+    display: flex; align-items: center; gap: 24px;
+    margin-bottom: 48px; padding: 28px 0;
+    border-top: 1px solid rgba(196,154,130,0.12);
+    border-bottom: 1px solid rgba(196,154,130,0.12);
+  }
+  .rating-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px; font-weight: 300; line-height: 1; color: var(--peach);
+  }
+  .rating-meta { font-size: 13px; color: var(--muted); }
+  .rating-meta strong { display: block; color: var(--cream); font-size: 16px; margin-bottom: 4px; }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    padding: 100px 48px;
+    background: linear-gradient(135deg, #261916 0%, var(--ink-mid) 100%);
+    max-width: 680px;
+  }
+
+  /* Fix anchor scroll so fixed nav doesn't cover headings */
+  #services, #gallery, #reviews, #contact {
+    scroll-margin-top: 80px;
+  }
+  .contact-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(34px, 4vw, 52px); font-weight: 300; line-height: 1.15;
+    color: var(--white); margin-bottom: 40px;
+  }
+  .contact-title em { font-style: italic; color: var(--peach); }
+  .contact-items { display: flex; flex-direction: column; gap: 28px; }
+  .contact-item { display: flex; gap: 16px; align-items: flex-start; }
+  .contact-ico {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(196,154,130,0.1); border: 1px solid rgba(196,154,130,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .contact-item-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .contact-item-val { font-size: 15px; color: var(--cream); }
+  .contact-item-val a { color: var(--cream); text-decoration: none; transition: color 0.2s; }
+  .contact-item-val a:hover { color: var(--peach); }
+  .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; margin-top: 4px; }
+  .hours-day { font-size: 13px; color: var(--muted); }
+  .hours-time { font-size: 13px; color: var(--cream); }
+
+  .contact-form-side {}
+  .form-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 300; color: var(--cream);
+    margin-bottom: 28px;
+  }
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; background: rgba(196,154,130,0.06);
+    border: 1px solid rgba(196,154,130,0.2); border-radius: 2px;
+    padding: 13px 16px; color: var(--cream); font-size: 14px;
+    font-family: 'Inter', sans-serif; outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--rose);
+  }
+  .form-group select option { background: var(--ink-mid); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-submit {
+    width: 100%; background: var(--peach); color: var(--ink);
+    padding: 16px; border: none; border-radius: 2px;
+    font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500;
+    cursor: pointer; margin-top: 8px; transition: background 0.2s;
+  }
+  .form-submit:hover { background: var(--shimmer); }
+
+  /* ── BRANCHES ── */
+  .branches-section { padding: 80px 48px; background: var(--ink); }
+  .branches-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2px; margin-top: 48px; }
+  .branch-card {
+    background: var(--ink-mid); padding: 32px;
+    border: 1px solid rgba(196,154,130,0.08);
+  }
+  .branch-label { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rose); margin-bottom: 12px; }
+  .branch-addr {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; color: var(--cream); margin-bottom: 16px; line-height: 1.4;
+  }
+  .branch-link {
+    font-size: 12px; letter-spacing: 0.1em; color: var(--rose);
+    text-decoration: none; text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: color 0.2s;
+  }
+  .branch-link:hover { color: var(--peach); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 48px 48px 36px;
+    border-top: 1px solid rgba(196,154,130,0.12);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 20px;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 300; letter-spacing: 0.2em;
+    color: var(--peach);
+  }
+  .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+  .footer-links a { font-size: 12px; color: var(--muted); text-decoration: none; letter-spacing: 0.08em; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--cream); }
+  .footer-copy { font-size: 11px; color: rgba(122,95,86,0.6); }
+
+  /* ── SOCIAL STRIP ── */
+  .social-strip {
+    display: flex; gap: 16px; margin-top: 32px; flex-wrap: wrap;
+  }
+  .social-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 12px 20px; border-radius: 2px;
+    font-size: 13px; letter-spacing: 0.05em;
+    text-decoration: none; font-weight: 500;
+    transition: opacity 0.2s, transform 0.15s;
+    border: 1px solid rgba(196,154,130,0.25);
+    color: var(--cream);
+  }
+  .social-btn:hover { opacity: 0.85; transform: translateY(-2px); }
+  .social-btn.ig { background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); border-color: transparent; color: #fff; }
+  .social-btn.wa { background: #25D366; border-color: transparent; color: #fff; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    nav { padding: 18px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 60px; }
+    .hero-badge { display: none; }
+    .section, .reviews-section, .branches-section, .gallery-section { padding: 70px 24px; }
+    .contact-section { padding: 70px 24px; grid-template-columns: 1fr; gap: 48px; }
+    footer { padding: 36px 24px; flex-direction: column; align-items: flex-start; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-item:first-child { grid-row: span 1; grid-column: span 2; }
+    .discount-bar { padding: 14px 24px; font-size: 12px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .orb { animation: none; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">COZY LAB</a>
+  <ul class="nav-links">
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#gallery">Работы</a></li>
+    <li><a href="#reviews">Отзывы</a></li>
+    <li><a href="#contact">Контакты</a></li>
+  </ul>
+  <a class="nav-cta" href="https://cozylab.taplink.ws" target="_blank">Записаться</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Салон красоты · Алматы</p>
+    <h1 class="hero-title">Красота<br>в деталях, <em>уют<br>в каждом</em> визите</h1>
+    <p class="hero-sub">Маникюр, педикюр, ресницы и брови — профессиональные мастера, стерильные инструменты и атмосфера, в которой хочется остаться.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="https://cozylab.taplink.ws" target="_blank">Записаться онлайн</a>
+      <a class="btn-ghost" href="#services">Наши услуги</a>
+    </div>
+    <div class="social-strip">
+      <a class="social-btn ig" href="https://www.instagram.com/cozylab_almaty/" target="_blank">
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        @cozylab_almaty
+      </a>
+      <a class="social-btn wa" href="https://cozylab.taplink.ws" target="_blank">
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        +7 747 645-87-67
+      </a>
+    </div>
+  </div>
+  <div class="hero-badge">
+    <div class="badge-stars">★★★★★</div>
+    <div class="badge-num">4.6</div>
+    <div class="badge-label">514 оценок</div>
+  </div>
+</section>
+
+<!-- DISCOUNT BANNER -->
+<div class="discount-bar">
+  🎁 <strong>10% скидка на первый визит</strong> — запишитесь через WhatsApp и упомяните об акции
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <p class="section-label">Что мы делаем</p>
+  <h2 class="section-title">Услуги <em>салона</em></h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">💅</div>
+      <div class="service-name">Маникюр</div>
+      <div class="service-desc">Классический, аппаратный и японский маникюр — точная работа с каждым ногтём.</div>
+      <div class="service-tags">
+        <span class="tag">Гель-лак</span>
+        <span class="tag">Наращивание</span>
+        <span class="tag">Японский</span>
+        <span class="tag">Аппаратный</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🦶</div>
+      <div class="service-name">Педикюр</div>
+      <div class="service-desc">Мужской и женский педикюр — уход за ногами, которому можно доверять.</div>
+      <div class="service-tags">
+        <span class="tag">Мужской педикюр</span>
+        <span class="tag">Гель-лак</span>
+        <span class="tag">Аппаратный</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">👁️</div>
+      <div class="service-name">Ресницы</div>
+      <div class="service-desc">Наращивание и ламинирование ресниц — натуральный эффект, который держится до месяца.</div>
+      <div class="service-tags">
+        <span class="tag">Наращивание</span>
+        <span class="tag">Ламинирование</span>
+        <span class="tag">Окрашивание</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✨</div>
+      <div class="service-name">Брови</div>
+      <div class="service-desc">Коррекция, окрашивание и ламинирование бровей — идеальная форма для вашего лица.</div>
+      <div class="service-tags">
+        <span class="tag">Коррекция</span>
+        <span class="tag">Окрашивание</span>
+        <span class="tag">Ламинирование</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <p class="section-label">Портфолио</p>
+  <h2 class="section-title">Наши <em>работы</em></h2>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <div class="gallery-item-inner" style="min-height:360px;">
+        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80&fit=crop" alt="Маникюр · Гель-лак" loading="lazy">
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-item-inner" style="min-height:175px;">
+        <img src="https://images.unsplash.com/photo-1519751138087-5bf79df62d5b?w=400&q=80&fit=crop" alt="Наращивание ресниц" loading="lazy">
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-item-inner" style="min-height:175px;">
+        <img src="https://images.unsplash.com/photo-1583248369069-9d91f1640fe6?w=400&q=80&fit=crop" alt="Коррекция бровей" loading="lazy">
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-item-inner" style="min-height:175px;">
+        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=400&q=80&fit=crop&crop=right" alt="Педикюр · Гель-лак" loading="lazy">
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-item-inner" style="min-height:175px;">
+        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=400&q=80&fit=crop&crop=left" alt="Японский маникюр" loading="lazy">
+      </div>
+    </div>
+  </div>
+  <a class="gallery-link" href="https://2gis.kz/almaty/gallery/firm/70000001081999536" target="_blank">Смотреть все 95 фото →</a>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="reviews">
+  <p class="section-label">Клиенты о нас</p>
+  <h2 class="section-title">Отзывы <em>реальных</em> гостей</h2>
+
+  <div class="reviews-rating">
+    <div class="rating-num">4.6</div>
+    <div>
+      <div style="color:#F2C9A8;font-size:20px;letter-spacing:4px;margin-bottom:6px;">★★★★★</div>
+      <div class="rating-meta"><strong>346 отзывов</strong>514 оценок на 2ГИС</div>
+    </div>
+  </div>
+
+  <div class="reviews-scroll">
+
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">«Впервые посетила этот салон. Внутри очень уютно, и все специалисты вежливые и очень приятные. Огромное спасибо мастеру Азаде — она мастер своего дела.»</div>
+      <div class="review-author">
+        <div class="review-avatar">А</div>
+        <div>
+          <div class="review-name">Aiman</div>
+          <div class="review-badge"><span class="verified-dot"></span> Подтверждённое посещение</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">«Хочу выразить благодарность за маникюр — аккуратно и красиво сделали. Вышла из салона с хорошим настроением. Спасибо мастеру Айдана!»</div>
+      <div class="review-author">
+        <div class="review-avatar">А</div>
+        <div>
+          <div class="review-name">Айгерим</div>
+          <div class="review-badge"><span class="verified-dot"></span> Подтверждённое посещение</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">«Хочу поблагодарить за качественную работу! Реснички такие натуральные, как я и хотела. Пришла на наращивание ресниц — мастер Асель справилась за час. Администратор предложила кофе. Спасибо за гостеприимство!»</div>
+      <div class="review-author">
+        <div class="review-avatar">К</div>
+        <div>
+          <div class="review-name">Karlygash L.</div>
+          <div class="review-badge"><span class="verified-dot"></span> Подтверждённое посещение</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">«Самый лучший мастер — это Азада, без преувеличений. Уже давно хожу именно к ней. Маникюр всегда идеальный: аккуратно, красиво, носится долго, ни сколов, ни сюрпризов.»</div>
+      <div class="review-author">
+        <div class="review-avatar">Л</div>
+        <div>
+          <div class="review-name">Ляка</div>
+          <div class="review-badge"><span class="verified-dot"></span> Подтверждённое посещение</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">«Сегодня делала наращивание ногтей — осталась в полном восторге. Мастер Наздана всё сделала аккуратно, быстро и очень красиво. В салоне приятная атмосфера, чисто, уютно.»</div>
+      <div class="review-author">
+        <div class="review-avatar">А</div>
+        <div>
+          <div class="review-name">Аима У.</div>
+          <div class="review-badge"><span class="verified-dot"></span> Подтверждённое посещение · 3 посещения</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">«Уютный, чистый салон. Асель очень хороший мастер — знает своё дело. Хочу поблагодарить за качественную коррекцию бровей. Получилось даже лучше, чем ожидал. 10/10.»</div>
+      <div class="review-author">
+        <div class="review-avatar">B</div>
+        <div>
+          <div class="review-name">Bagzhan N.</div>
+          <div class="review-badge"><span class="verified-dot"></span> Подтверждённое посещение</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">«Замечательный салон, осталась очень довольна! Огромное спасибо мастеру Наздане за профессионализм и внимательность к деталям. Маникюр идеальный, всё сделано именно так, как хотела.»</div>
+      <div class="review-author">
+        <div class="review-avatar">А</div>
+        <div>
+          <div class="review-name">Аружан Т.</div>
+          <div class="review-badge"><span class="verified-dot"></span> Подтверждённое посещение</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="margin-top:24px;text-align:center;">
+    <a class="gallery-link" href="https://2gis.kz/almaty/firm/70000001081999536/tab/reviews" target="_blank">Читать все отзывы на 2ГИС →</a>
+  </div>
+</section>
+
+<!-- BRANCHES -->
+<section class="branches-section">
+  <p class="section-label">Адреса</p>
+  <h2 class="section-title">Филиалы <em>Cozy Lab</em></h2>
+  <div class="branches-grid">
+    <div class="branch-card">
+      <div class="branch-label">Главный · ЖК Дом на Абая</div>
+      <div class="branch-addr">пр. Гагарина, 124<br>Бостандыкский район</div>
+      <a class="branch-link" href="https://2gis.kz/almaty/firm/70000001081999536" target="_blank">Открыть на карте →</a>
+    </div>
+    <div class="branch-card">
+      <div class="branch-label">Филиал 2</div>
+      <div class="branch-addr">3 филиала в Алматы</div>
+      <a class="branch-link" href="https://2gis.kz/almaty/branches/70000001043980885" target="_blank">Все адреса →</a>
+    </div>
+    <div class="branch-card">
+      <div class="branch-label">Режим работы</div>
+      <div class="branch-addr" style="font-size:16px;">По предварительной<br>записи</div>
+      <a class="branch-link" href="https://cozylab.taplink.ws" target="_blank">Записаться →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact" style="grid-template-columns:1fr;max-width:680px;">
+  <div>
+    <h2 class="contact-title">Свяжитесь<br><em>с нами</em></h2>
+    <div class="contact-items">
+      <div class="contact-item">
+        <div class="contact-ico">📍</div>
+        <div>
+          <div class="contact-item-label">Адрес</div>
+          <div class="contact-item-val">пр. Гагарина, 124, ЖК Дом на Абая<br>Бостандыкский район, Алматы</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-ico">📞</div>
+        <div>
+          <div class="contact-item-label">Телефон</div>
+          <div class="contact-item-val"><a href="tel:+77476458767">+7 747 645-87-67</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-ico">✉️</div>
+        <div>
+          <div class="contact-item-label">Email</div>
+          <div class="contact-item-val"><a href="mailto:inzhu-2016@mail.ru">inzhu-2016@mail.ru</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-ico">🕐</div>
+        <div>
+          <div class="contact-item-label">Режим работы</div>
+          <div class="contact-item-val">По предварительной записи<br><span style="color:var(--muted);font-size:13px;">Открывается в 10:00</span></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-ico">💳</div>
+        <div>
+          <div class="contact-item-label">Оплата</div>
+          <div class="contact-item-val">Карта · Наличные · QR-код</div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:40px;display:flex;gap:16px;flex-wrap:wrap;">
+      <a class="btn-primary" href="https://cozylab.taplink.ws" target="_blank">Записаться онлайн</a>
+      <a class="btn-ghost" href="https://wa.me/77476458767" target="_blank">WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">COZY LAB</span>
+  <div class="footer-links">
+    <a href="#services">Услуги</a>
+    <a href="#gallery">Работы</a>
+    <a href="#reviews">Отзывы</a>
+    <a href="https://www.instagram.com/cozylab_almaty/" target="_blank">Instagram</a>
+    <a href="https://wa.me/77476458767" target="_blank">WhatsApp</a>
+    <a href="https://2gis.kz/almaty/firm/70000001081999536" target="_blank">2ГИС</a>
+  </div>
+  <span class="footer-copy">© 2025 Cozy Lab · Алматы</span>
+</footer>
+
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', function(e) {
+    const id = this.getAttribute('href').slice(1);
+    const target = document.getElementById(id);
+    if (target) {
+      e.preventDefault();
+      const offset = 80; // nav height
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  });
+});
+</script>
+</body>
+</html>
